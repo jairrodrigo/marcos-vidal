@@ -1,0 +1,862 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Marcos Vidal — Corretor de Imóveis Premium</title>
+  <meta name="description" content="Marcos Vidal, corretor de imóveis de alto padrão. Atendimento direto pelo WhatsApp. Encontre, negocie e invista com quem entende do mercado.">
+  <meta name="theme-color" content="#080808">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23080808'/%3E%3Cpath d='M8 30 32 12l24 18' fill='none' stroke='%23D6A52E' stroke-width='4'/%3E%3Ctext x='32' y='54' font-family='Georgia,serif' font-size='28' font-weight='700' fill='%23D6A52E' text-anchor='middle'%3EMV%3C/text%3E%3C/svg%3E">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    /* ═══════════════════════════════════════════
+       DESIGN TOKENS & RESET
+    ═══════════════════════════════════════════ */
+    :root {
+      --bg:       #080808;
+      --bg2:      #111111;
+      --bg3:      #0d0d0d;
+      --gold:     #D6A52E;
+      --gold2:    #F0C65B;
+      --gold3:    #a07820;
+      --silver:   #C8CBD0;
+      --white:    #F5F5F5;
+      --grey:     #777777;
+      --grey2:    #444444;
+      --border:   rgba(214,165,46,.18);
+      --border2:  rgba(214,165,46,.38);
+      --glow:     rgba(214,165,46,.12);
+      --glow2:    rgba(214,165,46,.24);
+      --serif:    "Cormorant Garamond", Georgia, serif;
+      --sans:     "Inter", system-ui, -apple-system, sans-serif;
+      --ease:     cubic-bezier(.25,.46,.45,.94);
+      --ease-out: cubic-bezier(.16,1,.3,1);
+      --spring:   cubic-bezier(.22,1.28,.36,1);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+    body {
+      background: var(--bg);
+      color: var(--white);
+      font: 400 1rem/1.6 var(--sans);
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+      padding-bottom: calc(5.2rem + env(safe-area-inset-bottom, 0px));
+      overflow-x: clip;
+    }
+    a { color: inherit; text-decoration: none; }
+    button { font-family: inherit; }
+    :focus-visible { outline: 2px solid var(--gold2); outline-offset: 3px; border-radius: 2px; }
+    img, svg { max-width: 100%; height: auto; display: block; }
+    h1, h2, h3 { font-family: var(--serif); font-weight: 600; line-height: 1.08; }
+    .wrap { width: min(820px, 100% - 2rem); margin-inline: auto; }
+
+    /* ═══════════════════════════════════════════
+       BOTÃO PRINCIPAL & CONTROLES
+    ═══════════════════════════════════════════ */
+    .btn {
+      position: relative;
+      display: inline-flex;
+      justify-content: center;
+      align-items: center;
+      gap: .6rem;
+      min-height: 54px;
+      padding: .9rem 1.6rem;
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold2) 50%, var(--gold) 100%);
+      background-size: 200% 200%;
+      color: #060606;
+      font: 600 .88rem/1.15 var(--sans);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      border: none;
+      border-radius: 2px;
+      cursor: pointer;
+      overflow: hidden;
+      transition: background-position .35s var(--ease), transform .3s var(--ease-out), box-shadow .3s var(--ease);
+      box-shadow: 0 0 0 1px var(--gold3), 0 8px 28px rgba(214,165,46,.24);
+      width: 100%;
+      max-width: 400px;
+      text-align: center;
+      touch-action: manipulation;
+    }
+    .btn::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 120px at var(--mx, 50%) var(--my, 50%), rgba(255,255,255,.35), transparent 72%);
+      opacity: 0;
+      transition: opacity .25s var(--ease);
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .btn:hover {
+        background-position: 100% 100%;
+        box-shadow: 0 0 0 1px var(--gold2), 0 12px 36px rgba(214,165,46,.36);
+        transform: translateY(-2px);
+      }
+      .btn:hover::before { opacity: 1; }
+    }
+    .btn:active { transform: scale(.98); }
+    .btn svg { width: 19px; height: 19px; fill: currentColor; flex: none; }
+
+    .cta-stack {
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .65rem;
+      width: 100%;
+      margin-bottom: 1.75rem;
+      animation: fadeUp .8s var(--ease-out) .22s both;
+    }
+
+    .topic-bar {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: .4rem;
+      width: 100%;
+      max-width: 400px;
+      margin-top: .2rem;
+    }
+    .topic-pill {
+      padding: .38rem .74rem;
+      font: 500 .7rem/1 var(--sans);
+      letter-spacing: .05em;
+      border: 1px solid rgba(214,165,46,.26);
+      border-radius: 2px;
+      background: rgba(214,165,46,.05);
+      color: var(--silver);
+      cursor: pointer;
+      transition: background .2s var(--ease), border-color .2s var(--ease), color .2s var(--ease);
+      touch-action: manipulation;
+    }
+    .topic-pill.active,
+    .topic-pill:hover {
+      background: rgba(214,165,46,.16);
+      border-color: var(--gold2);
+      color: var(--white);
+    }
+
+    /* ═══════════════════════════════════════════
+       SEÇÕES BASE & ORNAMENTOS
+    ═══════════════════════════════════════════ */
+    section { position: relative; padding: 3rem 0; z-index: 1; }
+    .alt { background: var(--bg2); }
+    .rule {
+      width: 38px;
+      height: 1px;
+      background: linear-gradient(90deg, var(--gold), var(--gold2));
+      margin-bottom: .85rem;
+    }
+    .eyebrow {
+      font: 500 .68rem/1 var(--sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .45rem;
+      display: block;
+    }
+
+    /* ═══════════════════════════════════════════
+       HERO & HUB SOCIAL ACIMA DA DOBRA
+    ═══════════════════════════════════════════ */
+    .hero {
+      position: relative;
+      min-height: min(100svh, 860px);
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      padding: 2rem 0 2.5rem;
+      overflow: hidden;
+      background:
+        radial-gradient(ellipse 85% 50% at 50% 6%, rgba(214,165,46,.12) 0%, transparent 65%),
+        radial-gradient(ellipse 60% 40% at 50% 100%, rgba(214,165,46,.06) 0%, transparent 60%),
+        var(--bg);
+    }
+    .hero-arch {
+      position: absolute;
+      left: 50%;
+      bottom: 0;
+      width: 140%;
+      max-width: 1080px;
+      transform: translateX(-50%);
+      opacity: .1;
+      pointer-events: none;
+    }
+    .hero .wrap {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: .42rem;
+      padding: .34rem .88rem;
+      border: 1px solid var(--border2);
+      border-radius: 100px;
+      font: 500 .66rem/1 var(--sans);
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      color: var(--gold2);
+      background: rgba(214,165,46,.07);
+      margin-bottom: 1rem;
+      animation: fadeUp .65s var(--ease-out) both;
+    }
+    .hero-badge-dot {
+      width: 6px;
+      height: 6px;
+      border-radius: 50%;
+      background: var(--gold2);
+    }
+
+    .brand-logo-wrap {
+      position: relative;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      width: min(72vw, 250px);
+      margin-bottom: .85rem;
+      animation: fadeUp .7s var(--ease-out) .04s both;
+    }
+    .brand-logo-wrap::before {
+      content: '';
+      position: absolute;
+      inset: 14% 12%;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(214,165,46,.18) 0%, transparent 72%);
+      filter: blur(12px);
+      pointer-events: none;
+    }
+    .brand-logo {
+      position: relative;
+      z-index: 1;
+      width: 100%;
+      height: auto;
+      object-fit: contain;
+      filter: drop-shadow(0 8px 22px rgba(214,165,46,.22));
+    }
+
+    .hero h1 {
+      font-size: clamp(1.85rem, 7.2vw, 3rem);
+      font-weight: 700;
+      letter-spacing: -.01em;
+      color: var(--white);
+      max-width: 18ch;
+      margin-bottom: .5rem;
+      animation: fadeUp .75s var(--ease-out) .1s both;
+    }
+    .hero h1 em {
+      font-style: italic;
+      color: var(--gold2);
+      font-weight: 600;
+    }
+    .hero .sub {
+      color: var(--silver);
+      font-size: clamp(.92rem, 2.5vw, 1.02rem);
+      max-width: 40ch;
+      margin-bottom: 1.5rem;
+      animation: fadeUp .78s var(--ease-out) .16s both;
+    }
+
+    /* ═══════════════════════════════════════════
+       HUB DE REDES SOCIAIS (LINKTREE)
+    ═══════════════════════════════════════════ */
+    .linktree-hub {
+      width: 100%;
+      max-width: 400px;
+      display: flex;
+      flex-direction: column;
+      gap: .55rem;
+      animation: fadeUp .85s var(--ease-out) .28s both;
+    }
+    .linktree-label {
+      font: 500 .65rem/1 var(--sans);
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--grey);
+      margin-bottom: .25rem;
+      text-align: center;
+    }
+    .soc-link {
+      position: relative;
+      display: flex;
+      align-items: center;
+      gap: .85rem;
+      padding: .78rem 1rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: rgba(255,255,255,.02);
+      overflow: hidden;
+      transition: border-color .25s var(--ease), background .25s var(--ease), transform .25s var(--ease-out);
+      touch-action: manipulation;
+    }
+    .soc-link::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 140px at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 72%);
+      opacity: 0;
+      transition: opacity .25s var(--ease);
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .soc-link:hover {
+        border-color: var(--border2);
+        background: rgba(214,165,46,.05);
+        transform: translateY(-1px);
+      }
+      .soc-link:hover::before { opacity: 1; }
+      .soc-link:hover .soc-arrow { transform: translateX(3px); color: var(--gold2); }
+    }
+    .soc-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: rgba(214,165,46,.06);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold2);
+      flex: none;
+    }
+    .soc-svg { width: 18px; height: 18px; fill: currentColor; }
+    .soc-info {
+      display: flex;
+      flex-direction: column;
+      align-items: flex-start;
+      text-align: left;
+      flex: 1;
+      min-width: 0;
+    }
+    .soc-name { font: 500 .88rem/1.2 var(--sans); color: var(--white); }
+    .soc-handle { font: 400 .75rem/1.2 var(--sans); color: var(--grey); }
+    .soc-arrow {
+      color: var(--grey);
+      transition: transform .25s var(--ease), color .25s var(--ease);
+      flex: none;
+    }
+    .soc-arrow svg { width: 16px; height: 16px; stroke: currentColor; fill: none; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+
+    /* ═══════════════════════════════════════════
+       COMO POSSO AJUDAR (3 CARDS ENXUTOS)
+    ═══════════════════════════════════════════ */
+    .helps h2 { font-size: clamp(1.7rem, 5vw, 2.35rem); margin-bottom: .35rem; }
+    .helps .lead { color: var(--silver); font-size: .92rem; margin-bottom: 1.75rem; }
+    .cards {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1rem;
+    }
+    @media (min-width: 680px) {
+      .cards { grid-template-columns: repeat(3, 1fr); }
+    }
+    .card {
+      position: relative;
+      padding: 1.35rem 1.25rem;
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: linear-gradient(160deg, rgba(255,255,255,.025), rgba(214,165,46,.02));
+      overflow: hidden;
+      transition: border-color .25s var(--ease), transform .25s var(--ease-out);
+    }
+    .card::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: radial-gradient(circle 160px at var(--mx, 50%) var(--my, 50%), var(--glow), transparent 72%);
+      opacity: 0;
+      transition: opacity .25s var(--ease);
+      pointer-events: none;
+    }
+    @media (hover: hover) {
+      .card:hover { border-color: var(--border2); transform: translateY(-2px); }
+      .card:hover::before { opacity: 1; }
+    }
+    .card-head {
+      display: flex;
+      align-items: center;
+      gap: .75rem;
+      margin-bottom: .65rem;
+    }
+    .card-icon {
+      width: 36px;
+      height: 36px;
+      border-radius: 2px;
+      border: 1px solid var(--border);
+      background: rgba(214,165,46,.07);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: var(--gold2);
+      flex: none;
+    }
+    .card-icon svg { width: 18px; height: 18px; stroke: currentColor; fill: none; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+    .card h3 { font-size: 1.22rem; color: var(--white); }
+    .card p { font-size: .88rem; color: var(--silver); line-height: 1.55; }
+
+    /* ═══════════════════════════════════════════
+       POSICIONAMENTO INSTITUCIONAL ENXUTO
+    ═══════════════════════════════════════════ */
+    .about-box {
+      border: 1px solid var(--border);
+      border-radius: 2px;
+      background: linear-gradient(145deg, rgba(214,165,46,.04), rgba(255,255,255,.015));
+      padding: 1.6rem 1.4rem;
+      display: grid;
+      gap: 1.25rem;
+      align-items: center;
+    }
+    @media (min-width: 680px) {
+      .about-box { grid-template-columns: 1.2fr 1fr; padding: 2rem; }
+    }
+    .about h2 { font-size: clamp(1.6rem, 5vw, 2.2rem); margin-bottom: .45rem; }
+    .about p { color: var(--silver); font-size: .9rem; line-height: 1.58; max-width: 52ch; }
+
+    .pillars {
+      display: flex;
+      flex-wrap: wrap;
+      gap: .5rem;
+    }
+    .pillar-tag {
+      display: inline-flex;
+      align-items: center;
+      gap: .4rem;
+      padding: .4rem .82rem;
+      border: 1px solid var(--border2);
+      border-radius: 100px;
+      font: 500 .7rem/1 var(--sans);
+      color: var(--gold2);
+      letter-spacing: .08em;
+      text-transform: uppercase;
+      background: rgba(214,165,46,.06);
+    }
+    .pillar-dot { width: 5px; height: 5px; border-radius: 50%; background: var(--gold2); }
+
+    /* ═══════════════════════════════════════════
+       ASSINATURA / CITAÇÃO CURTA
+    ═══════════════════════════════════════════ */
+    .quote {
+      text-align: center;
+      padding: 2.75rem 0;
+      background: var(--bg2);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+    .quote .rule { margin-inline: auto; }
+    .quote blockquote {
+      font-family: var(--serif);
+      font-size: clamp(1.45rem, 4.5vw, 2.1rem);
+      font-weight: 500;
+      color: var(--white);
+      max-width: 24ch;
+      margin-inline: auto;
+      line-height: 1.2;
+    }
+    .quote em { color: var(--gold2); font-style: italic; }
+
+    /* ═══════════════════════════════════════════
+       CTA FINAL & FOOTER
+    ═══════════════════════════════════════════ */
+    .final { text-align: center; padding: 3.25rem 0; }
+    .final .rule { margin-inline: auto; }
+    .final h2 { font-size: clamp(1.85rem, 5.5vw, 2.6rem); margin-bottom: .45rem; }
+    .final p { color: var(--silver); font-size: .95rem; margin-bottom: 1.5rem; }
+    .final .btn { margin-inline: auto; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 1.5rem 0;
+      text-align: center;
+      font-size: .78rem;
+      color: var(--grey);
+      letter-spacing: .04em;
+    }
+    footer span { color: var(--silver); }
+
+    /* ═══════════════════════════════════════════
+       BOTÃO FLUTUANTE WHATSAPP (.fab)
+    ═══════════════════════════════════════════ */
+    .fab {
+      position: fixed;
+      right: 1rem;
+      bottom: calc(1rem + env(safe-area-inset-bottom, 0px));
+      z-index: 50;
+      display: inline-flex;
+      align-items: center;
+      gap: .5rem;
+      padding: .72rem 1.1rem;
+      border-radius: 100px;
+      background: linear-gradient(135deg, var(--gold), var(--gold2));
+      color: #060606;
+      font: 600 .78rem/1 var(--sans);
+      letter-spacing: .06em;
+      text-transform: uppercase;
+      box-shadow: 0 8px 24px rgba(0,0,0,.55), 0 0 0 1px var(--gold3);
+      opacity: 0;
+      transform: translateY(16px);
+      pointer-events: none;
+      transition: opacity .3s var(--ease), transform .3s var(--ease-out);
+      touch-action: manipulation;
+    }
+    .fab.show {
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .fab svg { width: 17px; height: 17px; fill: currentColor; }
+
+    /* ═══════════════════════════════════════════
+       ANIMAÇÕES & REVEAL
+    ═══════════════════════════════════════════ */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(14px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .rv-init { opacity: 0; transform: translateY(16px); transition: opacity .6s var(--ease-out), transform .6s var(--ease-out); }
+    .rv-init.on { opacity: 1; transform: translateY(0); }
+    .rv-delay-1 { transition-delay: .06s; }
+    .rv-delay-2 { transition-delay: .12s; }
+    .rv-delay-3 { transition-delay: .18s; }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation: none !important; transition: none !important; }
+      .rv-init { opacity: 1; transform: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Sprite SVG oculto -->
+  <svg xmlns="http://www.w3.org/2000/svg" style="display:none" aria-hidden="true">
+    <symbol id="wa" viewBox="0 0 24 24">
+      <path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2.05 22l5.25-1.38c1.45.79 3.08 1.21 4.74 1.21 5.46 0 9.91-4.45 9.91-9.91C21.95 6.45 17.5 2 12.04 2Zm5.78 14.08c-.24.68-1.41 1.3-1.95 1.38-.5.08-1.14.11-1.84-.11-.43-.14-.98-.32-1.69-.63-2.98-1.29-4.92-4.29-5.07-4.49-.15-.2-1.21-1.61-1.21-3.07 0-1.46.76-2.18 1.03-2.48.27-.3.59-.38.79-.38h.57c.18 0 .42-.07.66.5.24.59.82 2.04.89 2.19.07.15.12.33.02.53-.1.2-.15.33-.3.5-.15.17-.32.39-.45.52-.15.15-.31.31-.13.61.18.3.8 1.32 1.71 2.13 1.18 1.05 2.17 1.38 2.48 1.53.31.15.49.13.67-.08.18-.21.77-.9.97-1.21.21-.31.41-.26.69-.15.28.11 1.79.84 2.1.99.31.15.51.23.59.35.08.12.08.7-.16 1.38Z"/>
+    </symbol>
+  </svg>
+
+  <main>
+    <!-- ══════════════ HERO & HUB SOCIAL ══════════════ -->
+    <section class="hero">
+      <svg class="hero-arch" viewBox="0 0 1000 300" fill="none" aria-hidden="true">
+        <path d="M40 290 C220 40, 780 40, 960 290" stroke="#D6A52E" stroke-width="1.2"/>
+        <path d="M120 290 C280 90, 720 90, 880 290" stroke="#D6A52E" stroke-width="0.8"/>
+      </svg>
+
+      <div class="wrap">
+        <div class="hero-badge">
+          <span class="hero-badge-dot" aria-hidden="true"></span>
+          Atendimento Imobiliário · Canal Oficial
+        </div>
+
+        <div class="brand-logo-wrap">
+          <img
+            src="WhatsApp_Image_2026-11-30_at_17.10.36-removebg-preview.png"
+            alt="Marcos Vidal — Corretor de Imóveis"
+            class="brand-logo"
+            width="500"
+            height="500"
+            decoding="async"
+            onerror="this.onerror=null;this.src='data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 420 220%27%3E%3Cpath d=%27M48 92 210 22l162 70%27 fill=%27none%27 stroke=%27%23D6A52E%27 stroke-width=%276%27 stroke-linecap=%27round%27/%3E%3Ctext x=%27210%27 y=%27146%27 font-family=%27Georgia,serif%27 font-size=%2782%27 font-weight=%27700%27 fill=%27%23D6A52E%27 text-anchor=%27middle%27%3EMV%3C/text%3E%3Ctext x=%27210%27 y=%27182%27 font-family=%27Georgia,serif%27 font-size=%2724%27 letter-spacing=%274%27 fill=%27%23E5E7EB%27 text-anchor=%27middle%27%3EMARCOS VIDAL%3C/text%3E%3Ctext x=%27210%27 y=%27206%27 font-family=%27Arial,sans-serif%27 font-size=%2712%27 letter-spacing=%275%27 fill=%27%23D6A52E%27 text-anchor=%27middle%27%3ECORRETOR DE IMOVEIS%3C/text%3E%3C/svg%3E';"
+          >
+        </div>
+
+        <h1>Seu próximo imóvel começa com a <em>escolha certa.</em></h1>
+        <p class="sub">Atendimento direto e personalizado para compra, venda e investimento.</p>
+
+        <div class="cta-stack">
+          <a href="https://wa.me/message/33FSFFNGBYQWP1" target="_blank" rel="noopener noreferrer" class="btn shine-target" id="hero-wa-btn">
+            <svg aria-hidden="true"><use href="#wa"/></svg>
+            Falar no WhatsApp
+          </a>
+          <div class="topic-bar" role="group" aria-label="Assunto rápido para mensagem">
+            <button type="button" class="topic-pill active" data-topic="Compra de imóveis">Comprar</button>
+            <button type="button" class="topic-pill" data-topic="Venda e avaliação">Vender</button>
+            <button type="button" class="topic-pill" data-topic="Consultoria e negociação">Investir</button>
+            <button type="button" class="topic-pill" data-topic="Atendimento direto">Outro</button>
+          </div>
+        </div>
+
+        <!-- Redes Sociais logo abaixo do CTA principal -->
+        <nav class="linktree-hub" aria-label="Redes sociais oficiais">
+          <span class="linktree-label">Redes Sociais</span>
+
+          <a href="https://www.instagram.com/marco.svidall?bqrl=MTJxbGJzcDdoNDNxYg%3D%3D&utm_source=qr" target="_blank" rel="noopener noreferrer" class="soc-link shine-target">
+            <div class="soc-icon" aria-hidden="true">
+              <svg class="soc-svg" viewBox="0 0 24 24">
+                <path d="M7.8 2h8.4C19.4 2 22 4.6 22 7.8v8.4a5.8 5.8 0 0 1-5.8 5.8H7.8C4.6 22 2 19.4 2 16.2V7.8A5.8 5.8 0 0 1 7.8 2Zm-.2 2A3.6 3.6 0 0 0 4 7.6v8.8C4 18.39 5.61 20 7.6 20h8.8a3.6 3.6 0 0 0 3.6-3.6V7.6C20 5.61 18.39 4 16.4 4H7.6Zm9.65 1.5a1.25 1.25 0 1 1 0 2.5 1.25 1.25 0 0 1 0-2.5ZM12 7a5 5 0 1 1 0 10 5 5 0 0 1 0-10Zm0 2a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z"/>
+              </svg>
+            </div>
+            <div class="soc-info">
+              <span class="soc-name">Instagram</span>
+              <span class="soc-handle">@marco.svidall</span>
+            </div>
+            <span class="soc-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+
+          <a href="https://www.tiktok.com/@marcosvidal304" target="_blank" rel="noopener noreferrer" class="soc-link shine-target">
+            <div class="soc-icon" aria-hidden="true">
+              <svg class="soc-svg" viewBox="0 0 24 24">
+                <path d="M16.6 5.82s.51.5 0 0A4.278 4.278 0 0 1 15.54 3h-3.09v12.4a2.592 2.592 0 0 1-2.59 2.5c-1.42 0-2.6-1.16-2.6-2.6 0-1.72 1.66-3.01 3.37-2.48V9.66c-3.45-.46-6.47 2.22-6.47 5.64 0 3.33 2.76 5.7 5.69 5.7 3.14 0 5.69-2.55 5.69-5.7V9.01a7.35 7.35 0 0 0 4.3 1.38V7.3s-1.88.09-3.24-1.48Z"/>
+              </svg>
+            </div>
+            <div class="soc-info">
+              <span class="soc-name">TikTok</span>
+              <span class="soc-handle">@marcosvidal304</span>
+            </div>
+            <span class="soc-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+
+          <a href="https://www.facebook.com/share/1FZvtfCSSz/?mibextid=wwXIfr" target="_blank" rel="noopener noreferrer" class="soc-link shine-target">
+            <div class="soc-icon" aria-hidden="true">
+              <svg class="soc-svg" viewBox="0 0 24 24">
+                <path d="M14 13.5h2.5l1-4H14v-2c0-1.03 0-2 2-2h1.5V2.14c-.326-.043-1.557-.14-2.857-.14C11.928 2 10 3.657 10 6.7v2.8H7v4h3V22h4v-8.5Z"/>
+              </svg>
+            </div>
+            <div class="soc-info">
+              <span class="soc-name">Facebook</span>
+              <span class="soc-handle">Marcos Vidal</span>
+            </div>
+            <span class="soc-arrow" aria-hidden="true">
+              <svg viewBox="0 0 24 24"><path d="M5 12h14M13 5l7 7-7 7"/></svg>
+            </span>
+          </a>
+        </nav>
+      </div>
+    </section>
+
+    <!-- ══════════════ COMO POSSO AJUDAR (3 CARDS ENXUTOS) ══════════════ -->
+    <section class="helps alt" id="atuacao">
+      <div class="wrap">
+        <div class="rule rv"></div>
+        <span class="eyebrow rv">Atuação</span>
+        <h2 class="rv">Como posso ajudar</h2>
+        <p class="lead rv">Acompanhamento direto em cada etapa.</p>
+
+        <div class="cards">
+          <article class="card shine-target rv rv-delay-1">
+            <div class="card-head">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M3 10.5L12 3l9 7.5"/><path d="M5 9.5V20h14V9.5"/></svg>
+              </div>
+              <h3>Compra de Imóveis</h3>
+            </div>
+            <p>Seleção alinhada ao seu perfil, visitas objetivas e suporte até a assinatura.</p>
+          </article>
+
+          <article class="card shine-target rv rv-delay-2">
+            <div class="card-head">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+              </div>
+              <h3>Venda e Avaliação</h3>
+            </div>
+            <p>Posicionamento estratégico do imóvel para negociações ágeis e seguras.</p>
+          </article>
+
+          <article class="card shine-target rv rv-delay-3">
+            <div class="card-head">
+              <div class="card-icon" aria-hidden="true">
+                <svg viewBox="0 0 24 24"><polyline points="22 7 13.5 15.5 8.5 10.5 2 17"/><polyline points="16 7 22 7 22 13"/></svg>
+              </div>
+              <h3>Consultoria e Negociação</h3>
+            </div>
+            <p>Orientação clara para decisões patrimoniais e oportunidades de investimento.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ POSICIONAMENTO INSTITUCIONAL ══════════════ -->
+    <section class="about" id="sobre">
+      <div class="wrap">
+        <div class="about-box rv">
+          <div>
+            <div class="rule"></div>
+            <span class="eyebrow">Compromisso</span>
+            <h2>Marcos Vidal</h2>
+            <p>Transparência, segurança e atendimento próximo em cada etapa da negociação.</p>
+          </div>
+
+          <div class="pillars" aria-label="Pilares de atendimento">
+            <span class="pillar-tag"><span class="pillar-dot" aria-hidden="true"></span>Atendimento Direto</span>
+            <span class="pillar-tag"><span class="pillar-dot" aria-hidden="true"></span>Transparência</span>
+            <span class="pillar-tag"><span class="pillar-dot" aria-hidden="true"></span>Segurança Jurídica</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ══════════════ ASSINATURA / CITAÇÃO CURTA ══════════════ -->
+    <section class="quote" aria-label="Assinatura">
+      <div class="wrap rv">
+        <div class="rule"></div>
+        <blockquote>“Critério, discrição e <em>legado</em> em cada escolha.”</blockquote>
+      </div>
+    </section>
+
+    <!-- ══════════════ CTA FINAL ══════════════ -->
+    <section class="final">
+      <div class="wrap rv">
+        <div class="rule"></div>
+        <span class="eyebrow">Atendimento Direto</span>
+        <h2>Vamos conversar?</h2>
+        <p>Fale agora pelo WhatsApp com Marcos Vidal.</p>
+        <a href="https://wa.me/message/33FSFFNGBYQWP1" target="_blank" rel="noopener noreferrer" class="btn shine-target" id="final-wa-btn">
+          <svg aria-hidden="true"><use href="#wa"/></svg>
+          Abrir WhatsApp
+        </a>
+      </div>
+    </section>
+  </main>
+
+  <!-- ══════════════ FOOTER ══════════════ -->
+  <footer>
+    <div class="wrap">
+      © <span id="year">2026</span> <span>Marcos Vidal</span> · Corretor de Imóveis
+    </div>
+  </footer>
+
+  <!-- ══════════════ BOTÃO FLUTUANTE WHATSAPP ══════════════ -->
+  <a href="https://wa.me/message/33FSFFNGBYQWP1" target="_blank" rel="noopener noreferrer" class="fab" id="fab-wa" aria-label="Falar com Marcos Vidal no WhatsApp">
+    <svg aria-hidden="true"><use href="#wa"/></svg>
+    WhatsApp
+  </a>
+
+  <script>
+    (function () {
+      'use strict';
+
+      const WHATSAPP_URL = 'https://wa.me/message/33FSFFNGBYQWP1';
+      const yearEl = document.getElementById('year');
+      if (yearEl) yearEl.textContent = String(new Date().getFullYear());
+
+      const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      const hasFinePointer = window.matchMedia('(hover: hover) and (pointer: fine)').matches;
+
+      // 1. Brilho reativo com reset seguro
+      if (hasFinePointer && !prefersReducedMotion) {
+        document.querySelectorAll('.shine-target').forEach((el) => {
+          function resetShine() {
+            el.style.setProperty('--mx', '50%');
+            el.style.setProperty('--my', '50%');
+          }
+          el.addEventListener('pointermove', (e) => {
+            if (e.pointerType !== 'mouse') return;
+            const rect = el.getBoundingClientRect();
+            if (!rect.width || !rect.height) return;
+            const x = Math.min(100, Math.max(0, ((e.clientX - rect.left) / rect.width) * 100));
+            const y = Math.min(100, Math.max(0, ((e.clientY - rect.top) / rect.height) * 100));
+            el.style.setProperty('--mx', `${x.toFixed(1)}%`);
+            el.style.setProperty('--my', `${y.toFixed(1)}%`);
+          }, { passive: true });
+          el.addEventListener('pointerleave', resetShine, { passive: true });
+          el.addEventListener('pointercancel', resetShine, { passive: true });
+        });
+      }
+
+      // 2. Reveal seguro (nunca trava em opacity 0)
+      const revealEls = Array.from(document.querySelectorAll('.rv'));
+
+      function revealVisibleOrNear() {
+        const vh = window.innerHeight || document.documentElement.clientHeight || 800;
+        revealEls.forEach((el) => {
+          const top = el.getBoundingClientRect().top;
+          if (top <= vh * 1.05) {
+            el.classList.add('on');
+          }
+        });
+      }
+
+      function revealAll() {
+        revealEls.forEach((el) => el.classList.add('on'));
+      }
+
+      if (!prefersReducedMotion && 'IntersectionObserver' in window) {
+        revealEls.forEach((el) => {
+          const rect = el.getBoundingClientRect();
+          const vh = window.innerHeight || 800;
+          if (rect.top > vh * 0.92) {
+            el.classList.add('rv-init');
+          }
+        });
+
+        const observer = new IntersectionObserver((entries, obs) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting || entry.boundingClientRect.top <= (window.innerHeight || 800)) {
+              entry.target.classList.add('on');
+              obs.unobserve(entry.target);
+            }
+          });
+        }, { threshold: 0.05, rootMargin: '0px 0px 40px 0px' });
+
+        revealEls.forEach((el) => {
+          if (el.classList.contains('rv-init')) observer.observe(el);
+        });
+
+        window.addEventListener('scroll', revealVisibleOrNear, { passive: true });
+        window.addEventListener('resize', revealVisibleOrNear, { passive: true });
+        setTimeout(revealAll, 1800);
+      } else {
+        revealAll();
+      }
+
+      // 3. Botão flutuante (.fab)
+      const fab = document.getElementById('fab-wa');
+      function toggleFab() {
+        if (!fab) return;
+        const scrolled = window.scrollY || window.pageYOffset || 0;
+        fab.classList.toggle('show', scrolled > 220);
+      }
+      window.addEventListener('scroll', toggleFab, { passive: true });
+      window.addEventListener('resize', toggleFab, { passive: true });
+      toggleFab();
+
+      // 4. Assunto rápido opcional no link do WhatsApp
+      const pills = Array.from(document.querySelectorAll('.topic-pill'));
+      const waLinks = [
+        document.getElementById('hero-wa-btn'),
+        document.getElementById('final-wa-btn'),
+        fab
+      ].filter(Boolean);
+
+      function syncWhatsAppLinks(topicText) {
+        const href = topicText
+          ? `${WHATSAPP_URL}?text=${encodeURIComponent(`Olá Marcos Vidal, gostaria de falar sobre: ${topicText}.`)}`
+          : WHATSAPP_URL;
+        waLinks.forEach((link) => link.setAttribute('href', href));
+      }
+
+      const activePill = pills.find((p) => p.classList.contains('active'));
+      if (activePill) {
+        syncWhatsAppLinks(activePill.getAttribute('data-topic') || '');
+      }
+
+      pills.forEach((pill) => {
+        pill.addEventListener('click', () => {
+          const alreadyActive = pill.classList.contains('active');
+          pills.forEach((p) => p.classList.remove('active'));
+          if (alreadyActive) {
+            syncWhatsAppLinks('');
+          } else {
+            pill.classList.add('active');
+            syncWhatsAppLinks(pill.getAttribute('data-topic') || '');
+          }
+        });
+      });
+    })();
+  </script>
+</body>
+</html>
